@@ -1,113 +1,122 @@
-# 프로젝트 위키
-
-&gt; 이 문서는 [프로젝트 이름]의 구조, 가이드, 정책 등을 정리한 문서입니다.
+# 📘 프로젝트 Wiki 목차
 
 ---
 
-## 📂 목차
+## 📌 주요 문서
 
-- [1. 프로젝트 소개](#1-프로젝트-소개)
-- [2. 개발 환경 세팅](#2-개발-환경-세팅)
-- [3. 브랜치 전략](#3-브랜치-전략)
-- [4. 커밋 컨벤션](#4-커밋-컨벤션)
-- [5. 코드 스타일 가이드](#5-코드-스타일-가이드)
-- [6. 배포 프로세스](#6-배포-프로세스)
-- [7. 자주 묻는 질문 (FAQ)](#7-자주-묻는-질문-faq)
-
----
-
-## 1. 프로젝트 소개
-
-- 목적:
-- 주요 기능:
-- 기술 스택:
-  - 백엔드: 
-  - 프론트엔드: 
-  - 인프라: 
+- [1. 서비스 설명 위키](#1-서비스-설명-위키)
+- [2. API 명세서](#2-api-명세서)
+- [3. 컨벤션](#3-컨벤션)
+  - [3-1. 코드 컨벤션](#31-코드-컨벤션)
+  - [3-2. 커밋 컨벤션](#32-커밋-컨벤션)
+  - [3-3. 브랜치 컨벤션](#33-브랜치-컨벤션)
+  - [3-4. 주석 컨벤션](#34-주석-컨벤션)
+- [4. 트러블 슈팅 로그](#4-트러블-슈팅-로그)
+- [5. 로깅 / 모니터링 설정](#5-로깅--모니터링-설정)
+- [6. ERD 관련 위키](#6-erd-관련-위키)
 
 ---
 
-## 2. 개발 환경 세팅
+## 1. 서비스 설명 위키
 
-### 요구 사항
+- 프로젝트 개요 및 목적  
+- 핵심 기능 목록  
+- 유저 시나리오/플로우  
+- UI 화면 흐름도 링크 (필요시)  
 
-- Java 17 이상
-- Node.js 18+
-- Docker
+---
 
-### 세팅 절차
+## 2. API 명세서
 
-```bash
-git clone https://github.com/your-org/project.git
-cd project
-./gradlew build
+- 엔드포인트: URL + HTTP Method  
+- 요청/응답 JSON 형식  
+- 응답 코드 및 메시지  
+- 인증/인가 정책  
+- Swagger 링크 (있는 경우)  
+
+---
+
+## 3. 컨벤션
+
+### 3.1 코드 컨벤션
+
+- **Java**: Google Java Style  
+- **JS/TS**: Airbnb Style, Prettier 적용  
+- **Lint**: ESLint, ktlint 등  
+
+### 3.2 커밋 컨벤션
+
 ```
-</code></pre>
-<hr>
-<h2>3. 브랜치 전략</h2>
 
-브랜치 이름 | 설명
--- | --
-main | 운영 브랜치
-dev | 개발 통합 브랜치
-feat/* | 기능 개발 브랜치
-fix/* | 버그 수정 브랜치
+<type>(scope): <subject>
 
+```
 
-<hr>
-<h2>4. 커밋 컨벤션</h2>
-<pre><code class="language-bash">&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
-</code></pre>
-<p>예시:</p>
-<pre><code class="language-bash">feat(login): 소셜 로그인 기능 추가
-fix(api): 응답 예외 처리 수정
-</code></pre>
-<ul>
-<li>
-<p>feat: 기능 추가</p>
-</li>
-<li>
-<p>fix: 버그 수정</p>
-</li>
-<li>
-<p>docs: 문서 변경</p>
-</li>
-<li>
-<p>style: 스타일 변경</p>
-</li>
-<li>
-<p>refactor: 리팩토링</p>
-</li>
-</ul>
-<hr>
-<h2>5. 코드 스타일 가이드</h2>
-<ul>
-<li>
-<p>백엔드: Google Java Style</p>
-</li>
-<li>
-<p>프론트엔드: Prettier + ESLint</p>
-</li>
-<li>
-<p>코드 리뷰 시 스타일 일관성 유지</p>
-</li>
-</ul>
-<hr>
-<h2>6. 배포 프로세스</h2>
-<ol>
-<li>
-<p>PR → <code inline="">dev</code> 브랜치</p>
-</li>
-<li>
-<p><code inline="">dev</code> → <code inline="">main</code> merge 시 운영 배포</p>
-</li>
-<li>
-<p>CI/CD: GitHub Actions 사용</p>
-</li>
-</ol>
-<hr>
-<h2>7. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q. 환경 변수는 어디에 설정하나요?</strong><br>
-→ <code inline="">.env.dev</code>, <code inline="">.env.prod</code> 파일에 설정합니다.</p>
-<p><strong>Q. 로그 파일 위치는 어디인가요?</strong><br>
-→ <code inline="">/home/ec2-user/backend.log</code></p>
+예시:
+
+```
+
+feat(login): 카카오 소셜 로그인 구현
+fix(api): 응답 필드 누락 수정
+
+````
+
+- **feat**: 기능 추가  
+- **fix**: 버그 수정  
+- **docs**: 문서 수정  
+- **refactor**: 리팩토링  
+- **style**: 코드 포맷팅 (비즈니스 로직 변화 없음)  
+
+### 3.3 브랜치 컨벤션
+
+| 브랜치 이름 예시 | 설명             |
+|------------------|------------------|
+| `main`           | 운영 브랜치      |
+| `dev`            | 개발 통합 브랜치 |
+| `feat/feature`   | 기능 개발 브랜치 |
+| `fix/bug`        | 버그 수정 브랜치 |
+
+### 3.4 주석 컨벤션
+
+```java
+/**
+ * 사용자 정보를 조회합니다.
+ * @param userId 사용자 ID
+ * @return 사용자 객체
+ */
+````
+
+---
+
+## 4. 트러블 슈팅 로그
+
+* 발생 환경 (stage/prod)
+* 관련 로그 첨부
+* 참고 링크 기록
+
+---
+
+## 5. 로깅 / 모니터링 설정
+
+* **로그 수집**: Fluent Bit → Loki
+* **시각화**: Grafana 대시보드 링크
+* **모니터링**: Prometheus + AlertManager
+* **로그 포맷 예시**:
+
+```json
+{
+  "timestamp": "2025-06-04T12:00:00Z",
+  "level": "INFO",
+  "message": "스펙 생성 완료",
+  "userId": 123
+}
+```
+
+---
+
+## 6. ERD 관련 위키
+
+* 전체 ERD 다이어그램 이미지
+* 테이블별 필드 정의
+* 외래키/인덱스 관계 설명
+* 변경 이력 로그
